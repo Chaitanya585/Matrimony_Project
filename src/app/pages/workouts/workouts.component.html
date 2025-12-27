@@ -1,0 +1,122 @@
+<div class="workouts-page">
+  <div class="page-header">
+    <div class="header-left">
+      <h1 class="page-title">Weekly Workouts</h1>
+      <div class="week-info">
+        <mat-icon>calendar_today</mat-icon>
+        <span>Week {{ weeklyWorkout().weekNumber }} • {{ getWeekDateRange() }}</span>
+      </div>
+    </div>
+    @if (authService.isTrainer()) {
+      <button 
+        mat-raised-button 
+        color="primary" 
+        (click)="openExerciseBrowser()"
+        class="add-exercise-btn">
+        <mat-icon>add</mat-icon>
+        Add Exercise
+      </button>
+    }
+  </div>
+
+  <!-- Week Progress -->
+  <div class="week-progress-card card">
+    <div class="progress-header">
+      <span class="progress-label">Weekly Progress</span>
+      <span class="progress-value">{{ weekProgress() }}%</span>
+    </div>
+    <mat-progress-bar 
+      mode="determinate" 
+      [value]="weekProgress()"
+      class="week-progress-bar">
+    </mat-progress-bar>
+    <p class="progress-text">Keep going! You're making great progress this week.</p>
+  </div>
+
+  <!-- All Days Cards -->
+  <div class="all-days-container">
+    @for (day of weeklyWorkout().days; track day.day; let i = $index) {
+      <div class="day-workout-card card" [class.today]="selectedDayIndex() === i">
+        <div class="day-header">
+          <div class="day-title">
+            <h2>{{ day.day }}</h2>
+            @if (day.isRestDay) {
+              <span class="rest-badge">Rest Day</span>
+            } @else {
+              <span class="exercise-count">{{ day.exercises.length }} exercises</span>
+            }
+          </div>
+          <div class="day-header-actions">
+            @if (!day.isRestDay) {
+              <div class="day-completion">
+                <span class="completion-percent">{{ getDayCompletion(day) }}%</span>
+                <span class="completion-label">Complete</span>
+              </div>
+            }
+            @if (authService.isTrainer() && !day.isRestDay) {
+              <button 
+                mat-mini-fab 
+                color="primary" 
+                (click)="openExerciseBrowser(i)"
+                matTooltip="Add exercise to {{ day.day }}"
+                class="day-add-btn">
+                <mat-icon>add</mat-icon>
+              </button>
+            }
+          </div>
+        </div>
+
+        @if (day.isRestDay) {
+          <div class="rest-day-content">
+            <div class="rest-icon-large">
+              <mat-icon>self_improvement</mat-icon>
+            </div>
+            <h3>Rest & Recover</h3>
+            <p>Take this day to let your muscles recover. Stay hydrated and get good sleep!</p>
+          </div>
+        } @else {
+          <div class="exercises-list">
+            @for (exercise of day.exercises; track exercise.id) {
+              <div class="exercise-item" [class.completed]="exercise.completed">
+                <mat-checkbox 
+                  [checked]="exercise.completed"
+                  (change)="toggleExerciseForDay(i, exercise.id)"
+                  color="primary"
+                  class="exercise-checkbox">
+                </mat-checkbox>
+                
+                <div class="exercise-content" (click)="toggleExerciseForDay(i, exercise.id)">
+                  <div class="exercise-main">
+                    <span class="exercise-name">{{ exercise.name }}</span>
+                    <span class="exercise-muscle">{{ exercise.muscleGroup }}</span>
+                  </div>
+                  <span class="exercise-duration">{{ formatDuration(exercise) }}</span>
+                </div>
+                
+                <div class="exercise-actions">
+                  <button 
+                    mat-icon-button 
+                    class="info-btn"
+                    matTooltip="View instructions"
+                    (click)="showExerciseInfo(exercise); $event.stopPropagation()">
+                    <mat-icon>info_outline</mat-icon>
+                  </button>
+                  @if (authService.isTrainer()) {
+                    <button 
+                      mat-icon-button 
+                      class="remove-btn"
+                      color="warn"
+                      matTooltip="Remove exercise"
+                      (click)="removeExercise(i, exercise.id); $event.stopPropagation()">
+                      <mat-icon>delete_outline</mat-icon>
+                    </button>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

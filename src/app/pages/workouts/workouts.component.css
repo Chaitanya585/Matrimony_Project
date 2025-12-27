@@ -1,0 +1,417 @@
+.workouts-page {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.week-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.week-info mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.add-exercise-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.add-exercise-btn mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+/* Week Progress Card */
+.week-progress-card {
+  margin-bottom: 24px;
+  background: linear-gradient(135deg, var(--primary), #1B5E20);
+  color: white;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.progress-label {
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.progress-value {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.week-progress-bar {
+  height: 8px !important;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.week-progress-bar .mdc-linear-progress__bar-inner {
+  background-color: white !important;
+}
+
+.progress-text {
+  margin: 12px 0 0 0;
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+/* Day Selector */
+.day-selector {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.day-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 16px;
+  background: var(--card-background);
+  border: 2px solid var(--divider);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 60px;
+}
+
+.day-chip:hover {
+  border-color: var(--primary);
+  background: rgba(46, 125, 50, 0.05);
+}
+
+.day-chip.selected {
+  border-color: var(--primary);
+  background: rgba(46, 125, 50, 0.1);
+}
+
+.day-chip.rest-day {
+  opacity: 0.7;
+}
+
+.day-chip.completed {
+  border-color: var(--success);
+  background: rgba(76, 175, 80, 0.1);
+}
+
+.day-short {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.rest-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+  color: var(--text-secondary);
+}
+
+.check-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+  color: var(--success);
+}
+
+.completion-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* All Days Container */
+.all-days-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Day Workout Card */
+.day-workout-card {
+  min-height: 200px;
+  transition: all 0.3s ease;
+}
+
+.day-workout-card.today {
+  border: 2px solid var(--primary);
+  box-shadow: 0 4px 20px rgba(46, 125, 50, 0.15);
+  position: relative;
+}
+
+.day-workout-card.today::before {
+  content: 'Today';
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: var(--primary);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.day-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--divider);
+}
+
+.day-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.day-title h2 {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 4px 0;
+}
+
+.rest-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  background: var(--info);
+  color: white;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.exercise-count {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.day-completion {
+  text-align: right;
+}
+
+.completion-percent {
+  display: block;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.completion-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.day-add-btn {
+  width: 36px;
+  height: 36px;
+}
+
+.day-add-btn mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+/* Rest Day Content */
+.rest-day-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.rest-icon-large {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--info), var(--secondary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.rest-icon-large mat-icon {
+  font-size: 40px;
+  width: 40px;
+  height: 40px;
+  color: white;
+}
+
+.rest-day-content h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 8px 0;
+}
+
+.rest-day-content p {
+  color: var(--text-secondary);
+  max-width: 300px;
+  margin: 0;
+}
+
+/* Exercises List */
+.exercises-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.exercise-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: var(--background);
+  border-radius: 12px;
+  border: 2px solid transparent;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.exercise-item:hover {
+  border-color: var(--divider);
+}
+
+.exercise-item.completed {
+  background: rgba(76, 175, 80, 0.08);
+  border-color: var(--success);
+}
+
+.exercise-item.completed .exercise-name {
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+.exercise-checkbox {
+  flex-shrink: 0;
+}
+
+.exercise-content {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.exercise-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.exercise-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.exercise-muscle {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.exercise-duration {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+  background: rgba(46, 125, 50, 0.1);
+  padding: 4px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.exercise-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.info-btn {
+  color: var(--text-secondary);
+}
+
+.info-btn:hover {
+  color: var(--primary);
+}
+
+.remove-btn {
+  color: var(--text-secondary);
+}
+
+.remove-btn:hover {
+  color: var(--error);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .day-selector {
+    justify-content: flex-start;
+  }
+  
+  .day-chip {
+    min-width: 50px;
+    padding: 10px 12px;
+  }
+  
+  .exercise-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .exercise-duration {
+    margin-top: 4px;
+  }
+}

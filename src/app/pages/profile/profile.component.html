@@ -1,0 +1,182 @@
+<div class="profile-page">
+  <h1 class="page-title">My Profile</h1>
+
+  <!-- Profile Summary Card -->
+  <div class="profile-summary-card card">
+    <div class="profile-header">
+      <div class="avatar-section">
+        <div class="avatar-large">
+          <span class="avatar-initials">{{ getInitials() }}</span>
+        </div>
+        <div class="user-info">
+          <h2 class="user-name">{{ userProfile().name }}</h2>
+          <span class="goal-badge" [ngClass]="getGoalClass(userProfile().goal)">
+            {{ getGoalLabel(userProfile().goal) }}
+          </span>
+        </div>
+      </div>
+      
+      @if (!isEditing()) {
+        <button mat-raised-button color="primary" (click)="startEditing()" class="edit-btn">
+          <mat-icon>edit</mat-icon>
+          Edit Profile
+        </button>
+      }
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <div class="stats-grid">
+      <div class="stat-item">
+        <mat-icon class="stat-icon">monitor_weight</mat-icon>
+        <div class="stat-content">
+          <span class="stat-value">{{ userProfile().weight }} kg</span>
+          <span class="stat-label">Weight</span>
+        </div>
+      </div>
+      <div class="stat-item">
+        <mat-icon class="stat-icon">height</mat-icon>
+        <div class="stat-content">
+          <span class="stat-value">{{ userProfile().height }} cm</span>
+          <span class="stat-label">Height</span>
+        </div>
+      </div>
+      <div class="stat-item">
+        <mat-icon class="stat-icon">analytics</mat-icon>
+        <div class="stat-content">
+          <span class="stat-value" [style.color]="getBMICategory().color">
+            {{ userProfile().bmi }}
+          </span>
+          <span class="stat-label">BMI ({{ getBMICategory().label }})</span>
+        </div>
+      </div>
+      <div class="stat-item">
+        <mat-icon class="stat-icon">local_fire_department</mat-icon>
+        <div class="stat-content">
+          <span class="stat-value">{{ userProfile().targetCalories }}</span>
+          <span class="stat-label">Daily Calories Target</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Form Card -->
+  @if (isEditing()) {
+    <div class="edit-form-card card">
+      <h3 class="form-title">
+        <mat-icon>person</mat-icon>
+        Update Your Information
+      </h3>
+
+      <form [formGroup]="profileForm" (ngSubmit)="saveProfile()" class="profile-form">
+        <div class="form-grid">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Full Name</mat-label>
+            <input matInput formControlName="name" placeholder="Enter your name">
+            <mat-icon matPrefix>person</mat-icon>
+            @if (profileForm.get('name')?.hasError('required')) {
+              <mat-error>Name is required</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email" type="email" placeholder="Enter your email">
+            <mat-icon matPrefix>email</mat-icon>
+            @if (profileForm.get('email')?.hasError('email')) {
+              <mat-error>Invalid email format</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Age</mat-label>
+            <input matInput formControlName="age" type="number" placeholder="Your age">
+            <mat-icon matPrefix>cake</mat-icon>
+            @if (profileForm.get('age')?.hasError('min') || profileForm.get('age')?.hasError('max')) {
+              <mat-error>Age must be between 13-120</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Gender</mat-label>
+            <mat-select formControlName="gender">
+              <mat-option value="male">Male</mat-option>
+              <mat-option value="female">Female</mat-option>
+              <mat-option value="other">Other</mat-option>
+            </mat-select>
+            <mat-icon matPrefix>wc</mat-icon>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Height (cm)</mat-label>
+            <input matInput formControlName="height" type="number" placeholder="Height in cm">
+            <mat-icon matPrefix>height</mat-icon>
+            @if (profileForm.get('height')?.hasError('min') || profileForm.get('height')?.hasError('max')) {
+              <mat-error>Height must be 100-250 cm</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Weight (kg)</mat-label>
+            <input matInput formControlName="weight" type="number" placeholder="Weight in kg">
+            <mat-icon matPrefix>monitor_weight</mat-icon>
+            @if (profileForm.get('weight')?.hasError('min') || profileForm.get('weight')?.hasError('max')) {
+              <mat-error>Weight must be 30-300 kg</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Fitness Goal</mat-label>
+            <mat-select formControlName="goal">
+              @for (option of goalOptions; track option.value) {
+                <mat-option [value]="option.value">{{ option.label }}</mat-option>
+              }
+            </mat-select>
+            <mat-icon matPrefix>flag</mat-icon>
+          </mat-form-field>
+        </div>
+
+        <div class="form-actions">
+          <button mat-button type="button" (click)="cancelEditing()" class="cancel-btn">
+            Cancel
+          </button>
+          <button mat-raised-button color="primary" type="submit" [disabled]="!profileForm.valid">
+            <mat-icon>save</mat-icon>
+            Save Changes
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+
+  <!-- Goal Info Cards -->
+  @if (!isEditing()) {
+    <div class="info-cards-grid">
+      <div class="info-card card">
+        <div class="info-icon-container bg-success">
+          <mat-icon>restaurant</mat-icon>
+        </div>
+        <h3>Nutrition Plan</h3>
+        <p>Based on your {{ getGoalLabel(userProfile().goal) }} goal, your daily target is 
+          <strong>{{ userProfile().targetCalories }} calories</strong></p>
+      </div>
+
+      <div class="info-card card">
+        <div class="info-icon-container bg-secondary">
+          <mat-icon>fitness_center</mat-icon>
+        </div>
+        <h3>Workout Plan</h3>
+        <p>Your personalized workout routine is designed to help you achieve 
+          <strong>{{ getGoalLabel(userProfile().goal) }}</strong></p>
+      </div>
+
+      <div class="info-card card">
+        <div class="info-icon-container bg-accent">
+          <mat-icon>trending_up</mat-icon>
+        </div>
+        <h3>Track Progress</h3>
+        <p>Monitor your journey with detailed charts and insights on your fitness progress</p>
+      </div>
+    </div>
+  }
+</div>

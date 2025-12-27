@@ -1,0 +1,118 @@
+<mat-sidenav-container class="app-container">
+  <!-- Sidenav for Desktop/Tablet (only when authenticated) -->
+  @if (isAuthenticated()) {
+  <mat-sidenav 
+    #sidenav 
+    [mode]="isMobile() ? 'over' : 'side'" 
+    [opened]="sidenavOpened() && !isMobile()"
+    class="app-sidenav">
+    
+    <div class="sidenav-header">
+      <div class="logo-container">
+        <mat-icon class="logo-icon">fitness_center</mat-icon>
+        <span class="logo-text">FitTrack</span>
+      </div>
+      @if (!isMobile()) {
+        <button mat-icon-button 
+                (click)="toggleSidenav()" 
+                matTooltip="Collapse sidebar"
+                class="collapse-btn">
+          <mat-icon>{{ sidenavOpened() ? 'chevron_left' : 'chevron_right' }}</mat-icon>
+        </button>
+      }
+    </div>
+
+    <mat-nav-list class="nav-list">
+      @for (item of navItems; track item.path) {
+        <a mat-list-item 
+           [routerLink]="item.path" 
+           routerLinkActive="active-link"
+           class="nav-item"
+           (click)="closeSidenavIfMobile()">
+          <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+          <span matListItemTitle>{{ item.label }}</span>
+        </a>
+      }
+    </mat-nav-list>
+
+    <div class="sidenav-footer">
+      <button mat-button class="logout-btn" (click)="toggleDarkMode()">
+        <mat-icon>{{ isDarkMode() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+        <span>{{ isDarkMode() ? 'Light Mode' : 'Dark Mode' }}</span>
+      </button>
+      <mat-divider></mat-divider>
+      <button mat-button class="logout-btn" (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        <span>Sign Out</span>
+      </button>
+    </div>
+  </mat-sidenav>
+  }
+
+  <!-- Main Content Area -->
+  <mat-sidenav-content class="main-content">
+    <!-- Top App Bar (only when authenticated) -->
+    @if (isAuthenticated()) {
+    <mat-toolbar class="app-toolbar">
+      @if (isMobile()) {
+        <button mat-icon-button (click)="toggleSidenav()" aria-label="Toggle menu">
+          <mat-icon>menu</mat-icon>
+        </button>
+      } @else if (!sidenavOpened()) {
+        <button mat-icon-button (click)="toggleSidenav()" aria-label="Open sidebar">
+          <mat-icon>menu</mat-icon>
+        </button>
+      }
+      
+      <div class="toolbar-logo" [class.hidden]="!isMobile()">
+        <mat-icon class="logo-icon-small">fitness_center</mat-icon>
+        <span class="logo-text-small">FitTrack</span>
+      </div>
+
+      <span class="toolbar-spacer"></span>
+
+      <button mat-icon-button 
+              [matTooltip]="isDarkMode() ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
+              (click)="toggleDarkMode()"
+              class="theme-toggle">
+        <mat-icon>{{ isDarkMode() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+      </button>
+
+      <div class="user-avatar" [matMenuTriggerFor]="userMenu" [matTooltip]="authService.user()?.name || ''">
+        <span class="avatar-initials">{{ getInitials() }}</span>
+      </div>
+      
+      <mat-menu #userMenu="matMenu">
+        <button mat-menu-item routerLink="/profile">
+          <mat-icon>person</mat-icon>
+          <span>Profile</span>
+        </button>
+        <mat-divider></mat-divider>
+        <button mat-menu-item (click)="logout()">
+          <mat-icon>logout</mat-icon>
+          <span>Sign Out</span>
+        </button>
+      </mat-menu>
+    </mat-toolbar>
+    }
+
+    <!-- Page Content -->
+    <main class="page-content">
+      <router-outlet />
+    </main>
+
+    <!-- Bottom Navigation for Mobile (only when authenticated) -->
+    @if (isMobile() && isAuthenticated()) {
+      <nav class="bottom-nav">
+        @for (item of navItems; track item.path) {
+          <a [routerLink]="item.path" 
+             routerLinkActive="active"
+             class="bottom-nav-item">
+            <mat-icon>{{ item.icon }}</mat-icon>
+            <span>{{ item.label }}</span>
+          </a>
+        }
+      </nav>
+    }
+  </mat-sidenav-content>
+</mat-sidenav-container>

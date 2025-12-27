@@ -1,0 +1,131 @@
+<div class="meals-page">
+  <div class="page-header">
+    <h1 class="page-title">Meal Planner</h1>
+    <div class="date-info">
+      <mat-icon>event</mat-icon>
+      <span>{{ getFormattedDate() }}</span>
+    </div>
+  </div>
+
+  <!-- Calorie Summary Card -->
+  <div class="calorie-summary-card card">
+    <div class="summary-header">
+      <div class="summary-title">
+        <mat-icon>local_fire_department</mat-icon>
+        <span>Daily Calorie Summary</span>
+      </div>
+      <div class="meals-consumed-badge">
+        {{ mealsConsumed() }}/{{ dailyMealPlan().meals.length }} meals
+      </div>
+    </div>
+
+    <div class="calorie-stats">
+      <div class="calorie-consumed">
+        <span class="calorie-number">{{ dailyMealPlan().consumedCalories }}</span>
+        <span class="calorie-label">Consumed</span>
+      </div>
+      <div class="calorie-divider">of</div>
+      <div class="calorie-target">
+        <span class="calorie-number">{{ dailyMealPlan().targetCalories }}</span>
+        <span class="calorie-label">Target</span>
+      </div>
+      <div class="calorie-remaining">
+        <span class="calorie-number">
+          {{ dailyMealPlan().targetCalories - dailyMealPlan().consumedCalories }}
+        </span>
+        <span class="calorie-label">Remaining</span>
+      </div>
+    </div>
+
+    <div class="progress-container">
+      <div class="progress-bar-bg">
+        <div 
+          class="progress-bar-fill"
+          [class]="getProgressBarClass()"
+          [style.width.%]="calorieProgress().percentage">
+        </div>
+      </div>
+      <div class="progress-labels">
+        <span>0</span>
+        <span>{{ dailyMealPlan().targetCalories }} cal</span>
+      </div>
+    </div>
+
+    @if (calorieProgress().status === 'red') {
+      <div class="calorie-warning">
+        <mat-icon>warning</mat-icon>
+        <span>You've exceeded your daily calorie target</span>
+      </div>
+    }
+  </div>
+
+  <!-- Meal Cards Grid -->
+  <div class="meals-grid">
+    @for (meal of dailyMealPlan().meals; track meal.id) {
+      <div class="meal-card card" [class.consumed]="meal.consumed">
+        <div class="meal-header">
+          <div class="meal-type-icon" [class]="'meal-' + meal.type">
+            <mat-icon>{{ getMealTypeIcon(meal.type) }}</mat-icon>
+          </div>
+          <div class="meal-info">
+            <span class="meal-type">{{ getMealTypeLabel(meal.type) }}</span>
+            <span class="meal-name">{{ meal.name }}</span>
+          </div>
+          <div class="meal-calories">
+            <span class="cal-value">{{ meal.totalCalories }}</span>
+            <span class="cal-unit">cal</span>
+          </div>
+        </div>
+
+        <div class="meal-items">
+          @for (item of meal.items; track item.name) {
+            <div class="meal-item">
+              <span class="item-name">{{ item.name }}</span>
+              <span class="item-calories">{{ item.calories }} cal</span>
+            </div>
+          }
+        </div>
+
+        <div class="meal-footer">
+          <div class="macros">
+            @if (meal.items[0]?.protein) {
+              <span class="macro-chip protein">
+                P: {{ getTotalProtein(meal) }}g
+              </span>
+            }
+          </div>
+          <button 
+            mat-raised-button 
+            [color]="meal.consumed ? 'primary' : 'accent'"
+            class="consume-btn"
+            (click)="toggleMealConsumed(meal.id)">
+            <mat-icon>{{ meal.consumed ? 'check_circle' : 'add_circle' }}</mat-icon>
+            {{ meal.consumed ? 'Consumed' : 'Mark Consumed' }}
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Nutrition Tips -->
+  <div class="tips-card card">
+    <h3>
+      <mat-icon>lightbulb</mat-icon>
+      Nutrition Tips
+    </h3>
+    <div class="tips-list">
+      <div class="tip-item">
+        <mat-icon>water_drop</mat-icon>
+        <span>Drink at least 8 glasses of water daily</span>
+      </div>
+      <div class="tip-item">
+        <mat-icon>schedule</mat-icon>
+        <span>Try to eat at consistent times each day</span>
+      </div>
+      <div class="tip-item">
+        <mat-icon>eco</mat-icon>
+        <span>Include vegetables with every meal</span>
+      </div>
+    </div>
+  </div>
+</div>

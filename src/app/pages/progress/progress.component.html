@@ -1,0 +1,170 @@
+<div class="progress-page">
+  <h1 class="page-title">Progress Tracker</h1>
+
+  <!-- KPI Cards -->
+  <div class="kpi-grid">
+    <div class="kpi-card card">
+      <div class="kpi-icon workouts">
+        <mat-icon>fitness_center</mat-icon>
+      </div>
+      <div class="kpi-content">
+        <span class="kpi-value">{{ progressStats().totalWorkoutsCompleted }}</span>
+        <span class="kpi-label">Workouts Completed</span>
+        <span class="kpi-subtitle">of {{ progressStats().totalWorkoutsPlanned }} planned</span>
+      </div>
+    </div>
+
+    <div class="kpi-card card">
+      <div class="kpi-icon calories">
+        <mat-icon>local_fire_department</mat-icon>
+      </div>
+      <div class="kpi-content">
+        <span class="kpi-value">{{ progressStats().averageCaloriesConsumed }}</span>
+        <span class="kpi-label">Avg. Daily Calories</span>
+        <span class="kpi-subtitle">target: {{ progressStats().caloriesTarget }} cal</span>
+      </div>
+    </div>
+
+    <div class="kpi-card card">
+      <div class="kpi-icon adherence" [style.background]="getAdherenceColor()">
+        <mat-icon>emoji_events</mat-icon>
+      </div>
+      <div class="kpi-content">
+        <span class="kpi-value" [style.color]="getAdherenceColor()">
+          {{ progressStats().goalAdherencePercentage }}%
+        </span>
+        <span class="kpi-label">Goal Adherence</span>
+        <span class="kpi-subtitle">{{ getGoalLabel(userProfile().goal) }}</span>
+      </div>
+    </div>
+
+    <div class="kpi-card card">
+      <div class="kpi-icon weight" [style.background]="getWeightTrend().color">
+        <mat-icon>{{ getWeightTrend().icon }}</mat-icon>
+      </div>
+      <div class="kpi-content">
+        <span class="kpi-value">{{ progressStats().currentWeight }} kg</span>
+        <span class="kpi-label">Current Weight</span>
+        <span class="kpi-subtitle" [style.color]="getWeightTrend().color">
+          {{ progressStats().weightChange > 0 ? '+' : '' }}{{ progressStats().weightChange }} kg
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts Section -->
+  <div class="charts-grid">
+    <!-- Weight Progress Chart -->
+    <div class="chart-card card">
+      <div class="chart-header">
+        <h3>
+          <mat-icon>monitor_weight</mat-icon>
+          Weight Progress
+        </h3>
+        <span class="chart-period">Last 14 days</span>
+      </div>
+      <div class="chart-container">
+        <canvas baseChart
+          [data]="weightChartData"
+          [options]="lineChartOptions"
+          type="line">
+        </canvas>
+      </div>
+    </div>
+
+    <!-- Calorie Tracking Chart -->
+    <div class="chart-card card">
+      <div class="chart-header">
+        <h3>
+          <mat-icon>restaurant</mat-icon>
+          Calorie Tracking
+        </h3>
+        <span class="chart-period">Last 7 days</span>
+      </div>
+      <div class="chart-container">
+        <canvas baseChart
+          [data]="calorieChartData"
+          [options]="barChartOptions"
+          type="bar">
+        </canvas>
+      </div>
+      <div class="chart-legend">
+        <span class="legend-item">
+          <span class="legend-dot consumed"></span>
+          Consumed
+        </span>
+        <span class="legend-item">
+          <span class="legend-dot target"></span>
+          Target
+        </span>
+      </div>
+    </div>
+
+    <!-- Workout Completion Chart -->
+    <div class="chart-card card">
+      <div class="chart-header">
+        <h3>
+          <mat-icon>pie_chart</mat-icon>
+          Workout Completion
+        </h3>
+        <span class="chart-period">This month</span>
+      </div>
+      <div class="chart-container doughnut">
+        <canvas baseChart
+          [data]="workoutChartData"
+          [options]="doughnutChartOptions"
+          type="doughnut">
+        </canvas>
+        <div class="doughnut-center">
+          <span class="doughnut-value">{{ progressStats().goalAdherencePercentage }}%</span>
+          <span class="doughnut-label">Complete</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Insights Section -->
+  <div class="insights-card card">
+    <h3>
+      <mat-icon>insights</mat-icon>
+      Weekly Insights
+    </h3>
+    <div class="insights-grid">
+      <div class="insight-item">
+        <div class="insight-icon success">
+          <mat-icon>check_circle</mat-icon>
+        </div>
+        <div class="insight-content">
+          <span class="insight-title">Consistency</span>
+          <p>You've completed {{ progressStats().totalWorkoutsCompleted }} workouts this month. Keep it up!</p>
+        </div>
+      </div>
+      
+      <div class="insight-item">
+        <div class="insight-icon info">
+          <mat-icon>lightbulb</mat-icon>
+        </div>
+        <div class="insight-content">
+          <span class="insight-title">Tip</span>
+          <p>Try to maintain consistent meal times to optimize your metabolism.</p>
+        </div>
+      </div>
+
+      @if (progressStats().weightChange !== 0) {
+        <div class="insight-item">
+          <div class="insight-icon" [class]="getWeightTrend().label === 'On Track' ? 'success' : 'warning'">
+            <mat-icon>{{ getWeightTrend().icon }}</mat-icon>
+          </div>
+          <div class="insight-content">
+            <span class="insight-title">Weight Trend</span>
+            <p>
+              Your weight has {{ progressStats().weightChange > 0 ? 'increased' : 'decreased' }} 
+              by {{ Math.abs(progressStats().weightChange) }} kg. 
+              {{ getWeightTrend().label }}!
+            </p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>
